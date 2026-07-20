@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   // Título e Descrição Básica
   title: "Envidrace | Fechamento de Sacadas em Londrina, Cambé e Região",
-  description: "Sistemas de envidraçamento manuais e automatizados de alto padrão. Representante exclusivo HS.",
+  description: "Projetos sob medida para envidraçamento de sacadas, com acabamento de alto padrão e instalação especializada. Representante exclusivo HS.",
   
   // Configuração dos Ícones da Aba (Favicon)
   icons: {

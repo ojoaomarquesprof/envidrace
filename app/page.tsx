@@ -5,6 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { ArrowRight, ShieldCheck, Maximize, Wind, Phone, MapPin, Mail, MessageCircle, X, Play } from 'lucide-react';
 
+const whatsappBudgetUrl = 'https://wa.me/554330208987?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20envidra%C3%A7amento.';
+
+const heroProofs = [
+  'Projeto sob medida',
+  'Acabamento de alto padrão',
+  'Instalação especializada',
+];
+
 export default function EnvidraceLanding() {
   const [activeImg, setActiveImg] = useState(0);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -28,77 +36,98 @@ export default function EnvidraceLanding() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-blue-500 selection:text-white relative scroll-smooth">
       
-      {/* HEADER BRANCO E MAIS ALTO */}
+      {/* HEADER */}
       <header className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all">
-        <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-4">
           <Image 
             src="/envidrace-logo.png" 
             alt="Envidrace Logo" 
             width={160} 
-            height={60} 
-            className="object-contain mix-blend-multiply" 
+            height={96}
+            priority
+            style={{ width: 'auto', height: 'auto' }}
+            className="max-w-32 sm:max-w-40 object-contain mix-blend-multiply shrink-0"
           />
-          <nav className="hidden md:flex gap-8 font-medium">
-            <a href="#sistemas" className="text-slate-700 hover:text-blue-600 transition">Sistemas</a>
-            <a href="#video-demonstrativo" className="text-slate-700 hover:text-blue-600 transition">Tecnologia</a>
-            <a href="#galeria" className="text-slate-700 hover:text-blue-600 transition">Galeria</a>
-            <a href="#contato" className="text-slate-700 hover:text-blue-600 transition">Contato</a>
+          <nav aria-label="Navegação principal" className="hidden md:flex gap-6 lg:gap-8 font-medium">
+            <a href="#sistemas" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Sistemas</a>
+            <a href="#video-demonstrativo" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Tecnologia</a>
+            <a href="#galeria" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Galeria</a>
+            <a href="#contato" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Contato</a>
           </nav>
-          <a href="#contato" className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-600/30">
+          <a
+            href={whatsappBudgetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-blue-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-semibold hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 transition shadow-lg shadow-blue-600/25 whitespace-nowrap"
+          >
             Orçamento
           </a>
         </div>
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-slate-950/60 z-10"></div>
+      <section aria-labelledby="hero-title" className="relative min-h-[100svh] flex items-center overflow-hidden bg-slate-950 pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
         <video 
           autoPlay 
           loop 
           muted 
           playsInline
-          className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
+          preload="metadata"
+          poster="/20160212_084128.jpg"
+          aria-hidden="true"
+          className="absolute inset-0 z-0 h-full w-full object-cover"
         >
           <source src="/Untitle4d.mp4" type="video/mp4" />
         </video>
-        
-        <div className="relative z-20 text-center px-4 max-w-4xl mt-24">
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight"
-          >
-            Redefina o conceito de <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Liberdade</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-2xl text-slate-300 mb-10 font-light"
-          >
-            Representante exclusivo HS Envidraçamento em Londrina, Cambé e região. Sistemas manuais e automatizados de alto padrão.
-          </motion.p>
-          <a href="#video-demonstrativo">
-            <motion.button 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="group bg-white text-slate-900 px-8 py-4 rounded-full text-lg font-bold hover:scale-105 transition flex items-center justify-center gap-2 mx-auto"
-            >
-              Descubra a Tecnologia
-              <ArrowRight className="group-hover:translate-x-1 transition" size={20} />
-            </motion.button>
-          </a>
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/35"></div>
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30"></div>
+
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-3xl">
+            <h1 id="hero-title" className="text-[clamp(1.875rem,5vw,4.5rem)] leading-[1.06] font-bold tracking-[-0.035em] text-white text-balance">
+              Sua sacada protegida, valorizada e pronta para ser aproveitada o ano inteiro.
+            </h1>
+
+            <p className="mt-4 sm:mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-slate-200">
+              Projetos sob medida de envidraçamento de sacadas, com acabamento de alto padrão e instalação especializada.
+            </p>
+
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-2 sm:gap-3 sm:items-center">
+              <a
+                href={whatsappBudgetUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-blue-600 px-5 sm:px-6 py-3.5 text-center text-sm sm:text-base font-bold text-white shadow-lg shadow-blue-950/35 transition hover:bg-blue-500 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+              >
+                <MessageCircle size={20} aria-hidden="true" />
+                Solicitar orçamento pelo WhatsApp
+              </a>
+              <a
+                href="#sistemas"
+                className="group inline-flex min-h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-center text-base font-semibold text-white backdrop-blur-sm transition hover:border-white/55 hover:bg-white/10 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Conhecer os sistemas
+                <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" size={19} aria-hidden="true" />
+              </a>
+            </div>
+
+            <ul className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300" aria-label="Diferenciais da Envidrace">
+              {heroProofs.map((proof) => (
+                <li key={proof} className="flex items-center gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.8)]" aria-hidden="true"></span>
+                  {proof}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* DIFERENCIAIS */}
-      <section id="sistemas" className="py-24 px-6 max-w-7xl mx-auto">
+      <section id="sistemas" className="scroll-mt-24 py-24 px-6 max-w-7xl mx-auto">
         <div className="mb-16 text-center">
-          <h2 className="text-4xl font-bold mb-4 text-white">Tecnologia que transforma espaços</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">Com o sistema HAutomatic e HS Gold, sua sacada se adapta ao clima em segundos, com um simples toque.</p>
+          <h2 className="text-4xl font-bold mb-4 text-white">Envidraçamento que transforma espaços</h2>
+          <p className="text-slate-400 max-w-2xl mx-auto">Projetos de envidraçamento desenvolvidos de acordo com as características da sua sacada, priorizando segurança, conforto e acabamento.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -131,9 +160,9 @@ export default function EnvidraceLanding() {
 
         <div className="max-w-5xl mx-auto px-6 relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Veja a Tecnologia na Prática</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Veja o acabamento na prática</h2>
             <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-              Conheça os detalhes de engenharia, testes de segurança e a suavidade dos nossos sistemas automatizados e manuais.
+              Conheça os detalhes de acabamento, a integração visual e o cuidado na instalação dos nossos projetos de envidraçamento.
             </p>
           </div>
           
@@ -159,7 +188,7 @@ export default function EnvidraceLanding() {
                     <Play size={48} className="fill-blue-400 translate-x-1" />
                   </motion.div>
                   <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Clique aqui e assista!</h3>
-                  <p className="text-slate-200 max-w-md">Descubra em 2 minutos por que a Envidrace é referência em alto padrão.</p>
+                  <p className="text-slate-200 max-w-md">Conheça de perto o cuidado e o acabamento dos projetos Envidrace.</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -244,7 +273,7 @@ export default function EnvidraceLanding() {
                 </div>
                 <div>
                   <p className="font-semibold text-white">Telefone / WhatsApp</p>
-                  <p className="text-lg">(43) 3062-3733</p>
+                  <a href="tel:+554330208987" className="text-lg">(43) 3020-8987</a>
                 </div>
               </div>
 
@@ -264,7 +293,7 @@ export default function EnvidraceLanding() {
                 </div>
                 <div>
                   <p className="font-semibold text-white">E-mail</p>
-                  <p className="text-lg">contato@envidrace.com.br</p>
+                  <a href="mailto:envidracealuminios.adm@gmail.com" className="text-lg">envidracealuminios.adm@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -295,7 +324,7 @@ export default function EnvidraceLanding() {
                   name="telefone"
                   required
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-500 focus:bg-white/10 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" 
-                  placeholder="(43) 99999-9999" 
+                  placeholder="Digite seu telefone"
                 />
               </div>
               <div>
@@ -331,15 +360,15 @@ export default function EnvidraceLanding() {
 
       {/* BOTÃO FLUTUANTE DO WHATSAPP */}
       <motion.a 
-        href="https://wa.me/554330623733?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20de%20envidraçamento."
+        href="https://wa.me/554330208987"
         target="_blank"
         rel="noopener noreferrer"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
-        className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:bg-[#20bd5a] transition duration-300 flex items-center justify-center group"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-[#25D366] text-white p-3 sm:p-4 rounded-full shadow-2xl hover:scale-110 hover:bg-[#20bd5a] transition duration-300 flex items-center justify-center group"
       >
-        <MessageCircle size={32} />
+        <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8" />
         <span className="absolute right-16 bg-white text-slate-800 px-4 py-2 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
           Fale conosco!
         </span>
