@@ -223,17 +223,26 @@ export default function EnvidraceLanding() {
       </header>
 
       <main>
-        <section id="inicio" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
-          <Image
-            src="/images/sacada-03.webp"
-            alt="Sacada envidraçada com vista para a cidade"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[62%_center] sm:object-[70%_center]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061224]/98 via-[#061224]/82 to-[#061224]/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061224]/80 via-transparent to-[#061224]/35" />
+        <section id="inicio" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#071426] pt-24">
+          <div className="absolute inset-y-0 right-0 w-full md:w-[78%] lg:w-[64%]">
+            <Image
+              src="/images/sacada-03.webp"
+              alt="Sacada envidraçada com vista para a cidade"
+              fill
+              priority
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 78vw, 64vw"
+              className="object-cover object-[62%_center]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071426] via-[#071426]/85 to-[#071426]/30 md:hidden" />
+            <div
+              className="absolute inset-0 hidden md:block"
+              style={{
+                background:
+                  'linear-gradient(90deg, #071426 0%, rgba(7, 20, 38, 0.98) 12%, rgba(7, 20, 38, 0.68) 30%, rgba(7, 20, 38, 0.2) 48%, rgba(7, 20, 38, 0) 62%)',
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/35 via-transparent to-[#071426]/10" />
+          </div>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-28">
             <motion.div
