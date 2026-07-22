@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  // Título e Descrição Básica
-  title: "Envidrace | Fechamento de Sacadas em Londrina, Cambé e Região",
-  description: "Projetos sob medida para envidraçamento de sacadas, com acabamento de alto padrão e instalação especializada. Representante exclusivo HS.",
-  
-  // Configuração dos Ícones da Aba (Favicon)
-  icons: {
-    icon: "/favicon.ico", // O arquivo de 32x32 que criamos
-  },
+const geist = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
-  // Configuração para Compartilhamento (WhatsApp, Facebook, LinkedIn)
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.envidracekit.com.br"),
+  title: "Envidrace | Vidros e Alumínios em Londrina e Região",
+  description:
+    "Envidraçamento de sacadas, esquadrias de alumínio e guarda-corpo de vidro com projetos sob medida e instalação especializada.",
+  icons: {
+    icon: "/favicon.ico",
+  },
   openGraph: {
-    title: "Envidrace | Fechamento de Sacadas Premium",
-    description: "Sistemas de envidraçamento de alto padrão em Londrina, Cambé e Região.",
-    url: "https://envidrace.com.br", // Substitua pelo domínio real depois do deploy
+    title: "Envidrace | Vidros e Alumínios",
+    description:
+      "Proteja sua família, amplie seu espaço e valorize seu imóvel com projetos sob medida.",
+    url: "https://www.envidracekit.com.br",
     siteName: "Envidrace",
     images: [
       {
-        url: "/og-image.png", // A imagem grande de 1200x630 que criamos
-        width: 1200,
-        height: 630,
-        alt: "Envidrace Fechamento de Sacadas",
+        url: "/og.png",
+        width: 1732,
+        height: 909,
+        alt: "Envidrace - Envidraçamento de sacadas",
       },
     ],
     locale: "pt_BR",
@@ -38,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body className={`${geist.variable} antialiased`}>{children}</body>
     </html>
   );
 }
