@@ -432,7 +432,7 @@ export default function EnvidraceLanding() {
               </p>
             </div>
 
-            <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {galleryImages.map((image, index) => (
                 <motion.button
                   key={image.src}
@@ -443,15 +443,14 @@ export default function EnvidraceLanding() {
                   transition={{ delay: Math.min(index * 0.04, 0.25) }}
                   onClick={() => setSelectedImage(image)}
                   aria-label={`Ampliar foto: ${image.alt}`}
-                  className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-slate-900 text-left shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28]"
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 text-left shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28]"
                 >
                   <Image
                     src={image.src}
                     alt={image.alt}
-                    width={image.width}
-                    height={image.height}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#071426]/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                 </motion.button>
