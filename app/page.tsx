@@ -412,8 +412,21 @@ export default function EnvidraceLanding() {
                 alt="Projeto de fechamento de sacada com vista panorâmica"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="scale-[1.04] object-cover saturate-[0.85] blur-[2px]"
               />
+              <div className="absolute inset-0 bg-[#071426]/50" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/45 via-transparent to-[#071426]/20" />
+              <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-10">
+                <div className="relative h-56 w-[84%] max-w-md overflow-hidden sm:h-64">
+                  <Image
+                    src="/images/envidrace-logo-white.png"
+                    alt="Envidrace Vidros e Alumínios"
+                    fill
+                    sizes="(max-width: 640px) 84vw, 448px"
+                    className="scale-[1.75] object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+                  />
+                </div>
+              </div>
               <div className="absolute inset-0 ring-1 ring-inset ring-black/10" />
             </motion.div>
           </div>
