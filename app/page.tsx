@@ -244,27 +244,24 @@ export default function EnvidraceLanding() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/35 via-transparent to-[#071426]/10" />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-28">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:py-16">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
               className="max-w-3xl"
             >
-              <p className="mb-4 inline-flex rounded-full border border-[#eab623]/50 bg-[#eab623]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f7cf56] backdrop-blur-md sm:text-sm">
-                Envidrace Vidros e Alumínios
-              </p>
-              <h1 id="hero-title" className="text-balance text-[clamp(2.65rem,7vw,6.5rem)] font-black leading-[0.92] tracking-[-0.055em] text-white">
+              <h1 id="hero-title" className="text-balance text-[clamp(2.5rem,5.7vw,5.25rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
                 Envidraçamento de sacadas
               </h1>
-              <p className="mt-6 max-w-2xl text-balance text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-3xl">
+              <p className="mt-5 max-w-2xl text-balance text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-3xl">
                 Sua sacada protegida, valorizada e pronta para ser aproveitada o ano inteiro.
               </p>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
                 Projetos sob medida em vidro e alumínio, com acabamento de alto padrão e instalação especializada em Londrina e região.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={whatsappBudgetUrl}
                   target="_blank"
@@ -283,7 +280,7 @@ export default function EnvidraceLanding() {
                 </a>
               </div>
 
-              <ul className="mt-8 flex flex-col gap-3 text-sm text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Diferenciais da Envidrace">
+              <ul className="mt-6 flex flex-col gap-3 text-sm text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Diferenciais da Envidrace">
                 {heroProofs.map((proof) => (
                   <li key={proof} className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-[#eab623]" aria-hidden="true" />
