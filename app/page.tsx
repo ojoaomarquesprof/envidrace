@@ -13,15 +13,13 @@ import {
   MapPin,
   Maximize2,
   PanelsTopLeft,
-  Phone,
   ShieldCheck,
-  Sparkles,
   Wind,
   X,
 } from 'lucide-react';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 
-const WHATSAPP_NUMBER = '5543996854525';
+const WHATSAPP_NUMBER = '554330208987';
 const whatsappBudgetUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Olá! Gostaria de solicitar um orçamento para meu projeto.',
 )}`;
@@ -182,15 +180,15 @@ export default function EnvidraceLanding() {
           <a
             href="#inicio"
             aria-label="Envidrace - voltar ao início"
-            className="relative h-16 w-28 shrink-0 overflow-hidden sm:h-20 sm:w-36"
+            className="relative h-16 w-32 shrink-0 overflow-hidden sm:h-20 sm:w-44"
           >
             <Image
               src="/images/envidrace-logo-white.png"
               alt="Envidrace Vidros e Alumínios"
               fill
               priority
-              sizes="(max-width: 640px) 112px, 144px"
-              className="scale-[2.3] object-contain"
+              sizes="(max-width: 640px) 128px, 176px"
+              className="scale-[2.05] object-contain"
             />
           </a>
 
@@ -208,7 +206,7 @@ export default function EnvidraceLanding() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram da Envidrace"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-pink-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-pink-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <FaInstagram className="h-5 w-5" aria-hidden="true" />
             </a>
@@ -227,12 +225,12 @@ export default function EnvidraceLanding() {
       <main>
         <section id="inicio" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
           <Image
-            src="/images/sacada-01.jpg"
+            src="/images/sacada-03.webp"
             alt="Sacada envidraçada com vista para a cidade"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center sm:object-[62%_center]"
+            className="object-cover object-[62%_center] sm:object-[70%_center]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#061224]/98 via-[#061224]/82 to-[#061224]/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#061224]/80 via-transparent to-[#061224]/35" />
@@ -395,12 +393,6 @@ export default function EnvidraceLanding() {
                 </div>
               </div>
 
-              <div className="mt-8 flex items-start gap-4 rounded-2xl border border-[#0b5fa5]/15 bg-[#eef7ff] p-5">
-                <Sparkles className="mt-1 h-6 w-6 shrink-0 text-[#0b5fa5]" aria-hidden="true" />
-                <p className="font-semibold leading-relaxed text-[#153b62]">
-                  Representante exclusivo Blindex, com sistemas manuais e automáticos de alto padrão.
-                </p>
-              </div>
             </div>
 
             <motion.div
@@ -410,8 +402,8 @@ export default function EnvidraceLanding() {
               className="relative min-h-[500px] overflow-hidden rounded-[2rem] shadow-2xl sm:min-h-[650px]"
             >
               <Image
-                src="/images/sacada-03.webp"
-                alt="Projeto de envidraçamento com vista panorâmica"
+                src="/images/sacada-07.jpg"
+                alt="Projeto de fechamento de sacada com vista panorâmica"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -478,18 +470,8 @@ export default function EnvidraceLanding() {
                     <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-400">WhatsApp</p>
-                    <a href="https://wa.me/5543996854525" target="_blank" rel="noopener noreferrer" className="text-lg font-bold hover:text-white">(43) 99685-4525</a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 text-slate-200">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f0bd28]">
-                    <Phone className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-400">Telefone</p>
-                    <a href="tel:+554330208987" className="text-lg font-bold hover:text-white">(43) 3020-8987</a>
+                    <p className="text-sm font-semibold text-slate-400">Telefone / WhatsApp</p>
+                    <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="text-lg font-bold hover:text-white">(43) 3020-8987</a>
                   </div>
                 </div>
 
@@ -579,7 +561,7 @@ export default function EnvidraceLanding() {
 
                 <button type="submit" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-4 text-lg font-bold text-white shadow-xl shadow-green-950/25 transition hover:-translate-y-0.5 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                   <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
-                  Montar mensagem no WhatsApp
+                  Enviar mensagem no WhatsApp
                 </button>
               </form>
             </motion.div>
@@ -595,7 +577,7 @@ export default function EnvidraceLanding() {
               alt="Envidrace Vidros e Alumínios"
               fill
               sizes="160px"
-              className="scale-[2.3] object-contain"
+              className="scale-[2.05] object-contain"
             />
           </a>
 
@@ -610,7 +592,7 @@ export default function EnvidraceLanding() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white transition hover:border-white/25 hover:bg-white/10"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
               <FaInstagram className="h-5 w-5" aria-hidden="true" />
             </span>
             @envidracealuminios
