@@ -479,7 +479,7 @@ export default function EnvidraceLanding() {
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#f0bd28]">Fale com a Envidrace</p>
               <h2 className="text-balance text-4xl font-black tracking-tight text-white sm:text-5xl">Vamos transformar seu projeto em realidade?</h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-                Preencha os dados ao lado. Nós montamos a mensagem e abrimos o WhatsApp para você revisar e enviar.
+                Entre em contato conosco e vamos falar sobre o seu projeto!
               </p>
 
               <div className="mt-10 space-y-5">
