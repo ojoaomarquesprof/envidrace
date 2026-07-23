@@ -8,6 +8,8 @@ import {
   ArrowRight,
   BadgeCheck,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   Mail,
   MapPin,
@@ -112,12 +114,58 @@ const galleryImages = [
     width: 600,
     height: 800,
   },
+  {
+    src: '/images/galeria-sacada-residencial.jpg',
+    alt: 'Sacada residencial envidraçada e integrada ao ambiente',
+  },
+  {
+    src: '/images/galeria-esquadrias-fachada.jpg',
+    alt: 'Esquadrias de alumínio instaladas em fachada comercial',
+  },
+  {
+    src: '/images/galeria-sacada-panoramica.jpg',
+    alt: 'Fechamento panorâmico de sacada em vidro',
+  },
+  {
+    src: '/images/galeria-porta-veneziana.jpg',
+    alt: 'Porta veneziana de alumínio com acabamento branco',
+  },
+  {
+    src: '/images/galeria-fechamento-comercial.jpg',
+    alt: 'Fechamento comercial com grandes painéis de vidro',
+  },
+  {
+    src: '/images/galeria-janela-basculante-01.jpg',
+    alt: 'Janela basculante de alumínio instalada em ambiente escolar',
+  },
+  {
+    src: '/images/galeria-janela-correr.jpg',
+    alt: 'Janela de correr em alumínio com folhas de vidro',
+  },
+  {
+    src: '/images/galeria-porta-correr.jpg',
+    alt: 'Porta de correr em alumínio com vidro e veneziana',
+  },
+  {
+    src: '/images/galeria-janela-basculante-02.jpg',
+    alt: 'Conjunto de janelas basculantes em alumínio e vidro',
+  },
 ];
 
 type GalleryImage = (typeof galleryImages)[number];
 
 export default function EnvidraceLanding() {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+  const activeGalleryImage = galleryImages[activeGalleryIndex];
+
+  const showPreviousGalleryImage = () => {
+    setActiveGalleryIndex((current) => (current - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const showNextGalleryImage = () => {
+    setActiveGalleryIndex((current) => (current + 1) % galleryImages.length);
+  };
 
   useEffect(() => {
     if (!selectedImage) return;
@@ -426,33 +474,95 @@ export default function EnvidraceLanding() {
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#f0bd28]">Projetos realizados</p>
               <h2 className="text-balance text-4xl font-black tracking-tight text-white sm:text-5xl">Inspiração para o seu espaço</h2>
               <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-                Conheça diferentes possibilidades de fechamento e acabamento. Selecione uma foto para ampliar.
+                Conheça diferentes possibilidades em vidro e alumínio. Use as setas ou as miniaturas para navegar pelos projetos.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {galleryImages.map((image, index) => (
-                <motion.button
-                  key={image.src}
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 shadow-2xl">
+              <div className="relative h-[360px] sm:h-[500px] lg:h-[560px]">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.button
+                    key={activeGalleryImage.src}
+                    type="button"
+                    initial={{ opacity: 0, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.28 }}
+                    onClick={() => setSelectedImage(activeGalleryImage)}
+                    aria-label={`Ampliar foto: ${activeGalleryImage.alt}`}
+                    className="absolute inset-0 block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#f0bd28]"
+                  >
+                    <Image
+                      src={activeGalleryImage.src}
+                      alt={activeGalleryImage.alt}
+                      fill
+                      sizes="(max-width: 1280px) 100vw, 1280px"
+                      className="object-cover"
+                    />
+                  </motion.button>
+                </AnimatePresence>
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071426]/90 via-transparent to-black/20" aria-hidden="true" />
+
+                <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-full border border-white/15 bg-[#071426]/80 px-3 py-1.5 text-sm font-bold text-white backdrop-blur-md sm:right-6 sm:top-6">
+                  {activeGalleryIndex + 1} / {galleryImages.length}
+                </div>
+
+                <button
                   type="button"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ delay: Math.min(index * 0.04, 0.25) }}
-                  onClick={() => setSelectedImage(image)}
-                  aria-label={`Ampliar foto: ${image.alt}`}
-                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 text-left shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28]"
+                  onClick={showPreviousGalleryImage}
+                  aria-label="Ver projeto anterior"
+                  className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#071426]/80 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#0b2342] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28] sm:left-6 sm:h-12 sm:w-12"
                 >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-[#071426]/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
-                </motion.button>
-              ))}
+                  <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={showNextGalleryImage}
+                  aria-label="Ver próximo projeto"
+                  className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#071426]/80 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#0b2342] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28] sm:right-6 sm:h-12 sm:w-12"
+                >
+                  <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                </button>
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8">
+                  <p className="max-w-3xl text-lg font-bold text-white sm:text-2xl">{activeGalleryImage.alt}</p>
+                  <p className="mt-1 text-sm font-medium text-slate-300">Clique na imagem para ampliar</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4">
+              {galleryImages.map((image, index) => {
+                const isActive = index === activeGalleryIndex;
+
+                return (
+                  <button
+                    key={image.src}
+                    type="button"
+                    onClick={() => setActiveGalleryIndex(index)}
+                    aria-label={`Exibir foto ${index + 1}: ${image.alt}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative h-20 w-28 shrink-0 snap-start overflow-hidden rounded-xl bg-slate-900 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28] sm:h-24 sm:w-36 ${
+                      isActive
+                        ? 'ring-2 ring-[#f0bd28] ring-offset-2 ring-offset-[#071426]'
+                        : 'opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 112px, 144px"
+                      className="object-cover"
+                    />
+                    <span className="absolute bottom-1.5 right-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#071426]/85 px-1.5 text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
