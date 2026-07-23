@@ -71,12 +71,6 @@ const galleryImages = [
     height: 600,
   },
   {
-    src: '/images/sacada-02.jpg',
-    alt: 'Painéis de vidro recolhidos na lateral da sacada',
-    width: 375,
-    height: 500,
-  },
-  {
     src: '/images/sacada-03.webp',
     alt: 'Envidraçamento panorâmico em sacada com vista para o mar',
     width: 1535,
@@ -117,12 +111,6 @@ const galleryImages = [
     alt: 'Sistema de vidro de correr recolhido em uma sacada',
     width: 600,
     height: 800,
-  },
-  {
-    src: '/images/sacada-10.jpg',
-    alt: 'Fechamento de área externa com painéis de vidro',
-    width: 798,
-    height: 388,
   },
 ];
 
