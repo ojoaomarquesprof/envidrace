@@ -152,12 +152,11 @@ const galleryImages = [
   },
 ];
 
-type GalleryImage = (typeof galleryImages)[number];
-
 export default function EnvidraceLanding() {
-  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const activeGalleryImage = galleryImages[activeGalleryIndex];
+  const selectedImage = selectedImageIndex === null ? null : galleryImages[selectedImageIndex];
 
   const showPreviousGalleryImage = () => {
     setActiveGalleryIndex((current) => (current - 1 + galleryImages.length) % galleryImages.length);
@@ -167,22 +166,52 @@ export default function EnvidraceLanding() {
     setActiveGalleryIndex((current) => (current + 1) % galleryImages.length);
   };
 
-  useEffect(() => {
-    if (!selectedImage) return;
+  const showPreviousExpandedImage = () => {
+    if (selectedImageIndex === null) return;
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedImage(null);
+    const previousIndex = (selectedImageIndex - 1 + galleryImages.length) % galleryImages.length;
+    setSelectedImageIndex(previousIndex);
+    setActiveGalleryIndex(previousIndex);
+  };
+
+  const showNextExpandedImage = () => {
+    if (selectedImageIndex === null) return;
+
+    const nextIndex = (selectedImageIndex + 1) % galleryImages.length;
+    setSelectedImageIndex(nextIndex);
+    setActiveGalleryIndex(nextIndex);
+  };
+
+  useEffect(() => {
+    if (selectedImageIndex === null) return;
+
+    const handleGalleryKeyboard = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedImageIndex(null);
+      }
+
+      if (event.key === 'ArrowLeft') {
+        const previousIndex = (selectedImageIndex - 1 + galleryImages.length) % galleryImages.length;
+        setSelectedImageIndex(previousIndex);
+        setActiveGalleryIndex(previousIndex);
+      }
+
+      if (event.key === 'ArrowRight') {
+        const nextIndex = (selectedImageIndex + 1) % galleryImages.length;
+        setSelectedImageIndex(nextIndex);
+        setActiveGalleryIndex(nextIndex);
+      }
     };
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleEscape);
+    window.addEventListener('keydown', handleGalleryKeyboard);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleEscape);
+      window.removeEventListener('keydown', handleGalleryKeyboard);
     };
-  }, [selectedImage]);
+  }, [selectedImageIndex]);
 
   const handleWhatsAppSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -478,8 +507,8 @@ export default function EnvidraceLanding() {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 shadow-2xl">
-              <div className="relative h-[360px] sm:h-[500px] lg:h-[560px]">
+            <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#091a30] shadow-2xl">
+              <div className="relative h-[340px] sm:h-[460px] lg:h-[520px]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.button
                     key={activeGalleryImage.src}
@@ -488,7 +517,7 @@ export default function EnvidraceLanding() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.28 }}
-                    onClick={() => setSelectedImage(activeGalleryImage)}
+                    onClick={() => setSelectedImageIndex(activeGalleryIndex)}
                     aria-label={`Ampliar foto: ${activeGalleryImage.alt}`}
                     className="absolute inset-0 block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#f0bd28]"
                   >
@@ -496,8 +525,8 @@ export default function EnvidraceLanding() {
                       src={activeGalleryImage.src}
                       alt={activeGalleryImage.alt}
                       fill
-                      sizes="(max-width: 1280px) 100vw, 1280px"
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 1024px"
+                      className="object-contain"
                     />
                   </motion.button>
                 </AnimatePresence>
@@ -533,7 +562,7 @@ export default function EnvidraceLanding() {
               </div>
             </div>
 
-            <div className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4">
+            <div className="mx-auto mt-5 flex max-w-5xl snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {galleryImages.map((image, index) => {
                 const isActive = index === activeGalleryIndex;
 
@@ -742,13 +771,17 @@ export default function EnvidraceLanding() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-            onClick={() => setSelectedImage(null)}
+            onClick={() => setSelectedImageIndex(null)}
           >
+            <div className="absolute left-4 top-4 z-20 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-bold text-white backdrop-blur-md sm:left-6 sm:top-6">
+              {(selectedImageIndex ?? 0) + 1} / {galleryImages.length}
+            </div>
+
             <button
               type="button"
               aria-label="Fechar foto ampliada"
-              className="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:right-6 sm:top-6"
-              onClick={() => setSelectedImage(null)}
+              className="absolute right-4 top-4 z-20 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:right-6 sm:top-6"
+              onClick={() => setSelectedImageIndex(null)}
             >
               <X className="h-7 w-7" aria-hidden="true" />
             </button>
@@ -761,13 +794,42 @@ export default function EnvidraceLanding() {
               className="relative h-[82vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={selectedImage.src}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={selectedImage.src}
+                    alt={selectedImage.alt}
+                    fill
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              <button
+                type="button"
+                onClick={showPreviousExpandedImage}
+                aria-label="Ver foto anterior ampliada"
+                className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:left-5 sm:h-12 sm:w-12"
+              >
+                <ChevronLeft className="h-7 w-7" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={showNextExpandedImage}
+                aria-label="Ver próxima foto ampliada"
+                className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:right-5 sm:h-12 sm:w-12"
+              >
+                <ChevronRight className="h-7 w-7" aria-hidden="true" />
+              </button>
             </motion.div>
           </motion.div>
         )}
