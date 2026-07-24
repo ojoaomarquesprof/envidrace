@@ -217,14 +217,12 @@ export default function EnvidraceLanding() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get('nome') ?? '').trim();
-    const phone = String(data.get('telefone') ?? '').trim();
     const interest = String(data.get('interesse') ?? '').trim();
     const projectType = String(data.get('tipoObra') ?? '').trim();
 
     const message = [
       'Olá! Gostaria de solicitar um orçamento.',
       `Meu nome é ${name}.`,
-      `Meu telefone é ${phone}.`,
       `Tenho interesse em: ${interest}.`,
       `Tipo de obra: ${projectType}.`,
     ]
@@ -659,20 +657,6 @@ export default function EnvidraceLanding() {
                     required
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
                     placeholder="Como podemos chamar você?"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="telefone" className="mb-2 block text-sm font-semibold text-slate-200">Telefone / WhatsApp</label>
-                  <input
-                    id="telefone"
-                    type="tel"
-                    name="telefone"
-                    autoComplete="tel"
-                    inputMode="tel"
-                    required
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
-                    placeholder="(43) 99999-9999"
                   />
                 </div>
 
