@@ -13,7 +13,13 @@ export const metadata: Metadata = {
   description:
     "Envidraçamento de sacadas, esquadrias de alumínio e guarda-corpo de vidro com projetos sob medida e instalação especializada.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
     title: "Envidrace | Vidros e Alumínios",
