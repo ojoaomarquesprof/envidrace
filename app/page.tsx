@@ -1,409 +1,828 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import type { FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowRight, ShieldCheck, Maximize, Wind, Phone, MapPin, Mail, MessageCircle, X, Play } from 'lucide-react';
+import {
+  ArrowRight,
+  BadgeCheck,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  Mail,
+  MapPin,
+  Maximize2,
+  PanelsTopLeft,
+  ShieldCheck,
+  Wind,
+  X,
+} from 'lucide-react';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 
-const whatsappBudgetUrl = 'https://wa.me/554330208987?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20envidra%C3%A7amento.';
+const WHATSAPP_NUMBER = '554330208987';
+const whatsappBudgetUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Olá! Gostaria de solicitar um orçamento para meu projeto.',
+)}`;
+const instagramUrl = 'https://www.instagram.com/envidracealuminios/';
 
 const heroProofs = [
-  'Projeto sob medida',
-  'Acabamento de alto padrão',
+  '38 anos de experiência',
+  'Projetos sob medida',
   'Instalação especializada',
 ];
 
+const products = [
+  {
+    icon: Maximize2,
+    title: 'Envidraçamento de sacadas',
+    description:
+      'Proteção contra vento, chuva e poeira, com abertura prática e integração visual ao ambiente.',
+  },
+  {
+    icon: PanelsTopLeft,
+    title: 'Esquadrias de alumínio',
+    description:
+      'Soluções sob medida com perfis resistentes, acabamento preciso e longa durabilidade.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Guarda-corpo de vidro',
+    description:
+      'Segurança e leveza visual para sacadas, varandas, escadas e áreas de convivência.',
+  },
+];
+
+const benefits = [
+  'Proteção contra ventos, chuvas e poeira',
+  'Isolamento acústico e térmico',
+  'Mais segurança para crianças e pets',
+  'Melhor aproveitamento da luz natural',
+  'Redução da entrada de sujeira',
+  'Mais vida útil para móveis e acabamentos',
+  'Valorização do imóvel',
+  'Conforto durante o ano inteiro',
+];
+
+const galleryImages = [
+  {
+    src: '/images/sacada-01.jpg',
+    alt: 'Sacada ampla fechada com painéis de vidro e vista urbana',
+    width: 600,
+    height: 600,
+  },
+  {
+    src: '/images/sacada-03.webp',
+    alt: 'Envidraçamento panorâmico em sacada com vista para o mar',
+    width: 1535,
+    height: 2048,
+  },
+  {
+    src: '/images/sacada-04.jpg',
+    alt: 'Sacada aberta com folhas de vidro recolhidas',
+    width: 512,
+    height: 340,
+  },
+  {
+    src: '/images/sacada-05.jpg',
+    alt: 'Fechamento de sacada embutido no guarda-corpo com vista para a praia',
+    width: 1000,
+    height: 750,
+  },
+  {
+    src: '/images/sacada-06.jpg',
+    alt: 'Sacada protegida por painéis de vidro com vista para a orla',
+    width: 600,
+    height: 400,
+  },
+  {
+    src: '/images/sacada-07.jpg',
+    alt: 'Fechamento de sacada em vidro transparente com vista urbana',
+    width: 1280,
+    height: 960,
+  },
+  {
+    src: '/images/sacada-08.jpg',
+    alt: 'Detalhe das folhas de vidro recolhidas em uma lateral',
+    width: 600,
+    height: 800,
+  },
+  {
+    src: '/images/sacada-09.jpg',
+    alt: 'Sistema de vidro de correr recolhido em uma sacada',
+    width: 600,
+    height: 800,
+  },
+  {
+    src: '/images/galeria-sacada-residencial.jpg',
+    alt: 'Sacada residencial envidraçada e integrada ao ambiente',
+  },
+  {
+    src: '/images/galeria-esquadrias-fachada.jpg',
+    alt: 'Esquadrias de alumínio instaladas em fachada comercial',
+  },
+  {
+    src: '/images/galeria-sacada-panoramica.jpg',
+    alt: 'Fechamento panorâmico de sacada em vidro',
+  },
+  {
+    src: '/images/galeria-porta-veneziana.jpg',
+    alt: 'Porta veneziana de alumínio com acabamento branco',
+  },
+  {
+    src: '/images/galeria-fechamento-comercial.jpg',
+    alt: 'Fechamento comercial com grandes painéis de vidro',
+  },
+  {
+    src: '/images/galeria-janela-basculante-01.jpg',
+    alt: 'Janela basculante de alumínio instalada em ambiente escolar',
+  },
+  {
+    src: '/images/galeria-janela-correr.jpg',
+    alt: 'Janela de correr em alumínio com folhas de vidro',
+  },
+  {
+    src: '/images/galeria-porta-correr.jpg',
+    alt: 'Porta de correr em alumínio com vidro e veneziana',
+  },
+  {
+    src: '/images/galeria-janela-basculante-02.jpg',
+    alt: 'Conjunto de janelas basculantes em alumínio e vidro',
+  },
+];
+
 export default function EnvidraceLanding() {
-  const [activeImg, setActiveImg] = useState(0);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+  const activeGalleryImage = galleryImages[activeGalleryIndex];
+  const selectedImage = selectedImageIndex === null ? null : galleryImages[selectedImageIndex];
 
-  const galleryImages = [
-    { src: "/998655_447387588712736_1834583057_n.jpg", title: "Vista Panorâmica", desc: "Integração total com o ambiente externo." },
-    { src: "/20160212_084128.jpg", title: "Acabamento Premium", desc: "Trilhos discretos e alta segurança." },
-    { src: "/20160216_124707(1).jpg", title: "Abertura Fluida", desc: "Recolhimento inteligente em 90 graus." },
-    { src: "/69025_466985623419599_48346177_n.jpg", title: "Proteção UV", desc: "Conforto térmico sem perder a claridade." }
-  ];
+  const showPreviousGalleryImage = () => {
+    setActiveGalleryIndex((current) => (current - 1 + galleryImages.length) % galleryImages.length);
+  };
 
-  const handlePlayVideo = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-      setIsVideoPlaying(true);
-    }
+  const showNextGalleryImage = () => {
+    setActiveGalleryIndex((current) => (current + 1) % galleryImages.length);
+  };
+
+  const showPreviousExpandedImage = () => {
+    if (selectedImageIndex === null) return;
+
+    const previousIndex = (selectedImageIndex - 1 + galleryImages.length) % galleryImages.length;
+    setSelectedImageIndex(previousIndex);
+    setActiveGalleryIndex(previousIndex);
+  };
+
+  const showNextExpandedImage = () => {
+    if (selectedImageIndex === null) return;
+
+    const nextIndex = (selectedImageIndex + 1) % galleryImages.length;
+    setSelectedImageIndex(nextIndex);
+    setActiveGalleryIndex(nextIndex);
+  };
+
+  useEffect(() => {
+    if (selectedImageIndex === null) return;
+
+    const handleGalleryKeyboard = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedImageIndex(null);
+      }
+
+      if (event.key === 'ArrowLeft') {
+        const previousIndex = (selectedImageIndex - 1 + galleryImages.length) % galleryImages.length;
+        setSelectedImageIndex(previousIndex);
+        setActiveGalleryIndex(previousIndex);
+      }
+
+      if (event.key === 'ArrowRight') {
+        const nextIndex = (selectedImageIndex + 1) % galleryImages.length;
+        setSelectedImageIndex(nextIndex);
+        setActiveGalleryIndex(nextIndex);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleGalleryKeyboard);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleGalleryKeyboard);
+    };
+  }, [selectedImageIndex]);
+
+  const handleWhatsAppSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('nome') ?? '').trim();
+    const interest = String(data.get('interesse') ?? '').trim();
+    const projectType = String(data.get('tipoObra') ?? '').trim();
+
+    const message = [
+      'Olá! Gostaria de solicitar um orçamento.',
+      `Meu nome é ${name}.`,
+      `Tenho interesse em: ${interest}.`,
+      `Tipo de obra: ${projectType}.`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-blue-500 selection:text-white relative scroll-smooth">
-      
-      {/* HEADER */}
-      <header className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-4">
-          <Image 
-            src="/envidrace-logo.png" 
-            alt="Envidrace Logo" 
-            width={160} 
-            height={96}
-            priority
-            style={{ width: 'auto', height: 'auto' }}
-            className="max-w-32 sm:max-w-40 object-contain mix-blend-multiply shrink-0"
-          />
-          <nav aria-label="Navegação principal" className="hidden md:flex gap-6 lg:gap-8 font-medium">
-            <a href="#sistemas" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Sistemas</a>
-            <a href="#video-demonstrativo" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Tecnologia</a>
-            <a href="#galeria" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Galeria</a>
-            <a href="#contato" className="text-slate-700 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm transition">Contato</a>
-          </nav>
+    <div className="min-h-screen overflow-x-hidden bg-[#071426] text-slate-50 selection:bg-[#eab623] selection:text-[#071426]">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#071426]/95 shadow-xl shadow-slate-950/10 backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:h-24 sm:px-6">
           <a
-            href={whatsappBudgetUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-blue-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-semibold hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 transition shadow-lg shadow-blue-600/25 whitespace-nowrap"
+            href="#inicio"
+            aria-label="Envidrace - voltar ao início"
+            className="relative h-16 w-32 shrink-0 overflow-hidden sm:h-20 sm:w-44"
           >
-            Orçamento
+            <Image
+              src="/images/envidrace-logo-white.png"
+              alt="Envidrace Vidros e Alumínios"
+              fill
+              priority
+              sizes="(max-width: 640px) 128px, 176px"
+              className="scale-[2.05] object-contain"
+            />
           </a>
+
+          <nav aria-label="Navegação principal" className="hidden items-center gap-5 text-sm font-semibold lg:flex xl:gap-7">
+            <a href="#produtos" className="text-slate-200 transition hover:text-white">Produtos</a>
+            <a href="#vantagens" className="text-slate-200 transition hover:text-white">Vantagens</a>
+            <a href="#sobre" className="text-slate-200 transition hover:text-white">Sobre nós</a>
+            <a href="#galeria" className="text-slate-200 transition hover:text-white">Galeria</a>
+            <a href="#contato" className="text-slate-200 transition hover:text-white">Contato</a>
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Envidrace"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-pink-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <FaInstagram className="h-5 w-5" aria-hidden="true" />
+            </a>
+            <a
+              href={whatsappBudgetUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center rounded-full bg-[#eab623] px-4 text-sm font-bold text-[#071426] shadow-lg shadow-amber-950/20 transition hover:-translate-y-0.5 hover:bg-[#f2c84b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5"
+            >
+              Orçamento
+            </a>
+          </div>
         </div>
       </header>
 
-      {/* HERO SECTION */}
-      <section aria-labelledby="hero-title" className="relative min-h-[100svh] flex items-center overflow-hidden bg-slate-950 pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-          preload="metadata"
-          poster="/20160212_084128.jpg"
-          aria-hidden="true"
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-        >
-          <source src="/Untitle4d.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/35"></div>
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30"></div>
-
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl">
-            <h1 id="hero-title" className="text-[clamp(1.875rem,5vw,4.5rem)] leading-[1.06] font-bold tracking-[-0.035em] text-white text-balance">
-              Sua sacada protegida, valorizada e pronta para ser aproveitada o ano inteiro.
-            </h1>
-
-            <p className="mt-4 sm:mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-slate-200">
-              Projetos sob medida de envidraçamento de sacadas, com acabamento de alto padrão e instalação especializada.
-            </p>
-
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-2 sm:gap-3 sm:items-center">
-              <a
-                href={whatsappBudgetUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-blue-600 px-5 sm:px-6 py-3.5 text-center text-sm sm:text-base font-bold text-white shadow-lg shadow-blue-950/35 transition hover:bg-blue-500 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
-              >
-                <MessageCircle size={20} aria-hidden="true" />
-                Solicitar orçamento pelo WhatsApp
-              </a>
-              <a
-                href="#sistemas"
-                className="group inline-flex min-h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-center text-base font-semibold text-white backdrop-blur-sm transition hover:border-white/55 hover:bg-white/10 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                Conhecer os sistemas
-                <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" size={19} aria-hidden="true" />
-              </a>
-            </div>
-
-            <ul className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300" aria-label="Diferenciais da Envidrace">
-              {heroProofs.map((proof) => (
-                <li key={proof} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.8)]" aria-hidden="true"></span>
-                  {proof}
-                </li>
-              ))}
-            </ul>
+      <main>
+        <section id="inicio" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#071426] pt-24">
+          <div className="absolute inset-y-0 right-0 w-full md:w-[78%] lg:w-[64%]">
+            <Image
+              src="/images/sacada-03.webp"
+              alt="Sacada envidraçada com vista para a cidade"
+              fill
+              priority
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 78vw, 64vw"
+              className="object-cover object-[62%_center]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071426] via-[#071426]/85 to-[#071426]/30 md:hidden" />
+            <div
+              className="absolute inset-0 hidden md:block"
+              style={{
+                background:
+                  'linear-gradient(90deg, #071426 0%, rgba(7, 20, 38, 0.98) 12%, rgba(7, 20, 38, 0.68) 30%, rgba(7, 20, 38, 0.2) 48%, rgba(7, 20, 38, 0) 62%)',
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/35 via-transparent to-[#071426]/10" />
           </div>
-        </div>
-      </section>
 
-      {/* DIFERENCIAIS */}
-      <section id="sistemas" className="scroll-mt-24 py-24 px-6 max-w-7xl mx-auto">
-        <div className="mb-16 text-center">
-          <h2 className="text-4xl font-bold mb-4 text-white">Envidraçamento que transforma espaços</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">Projetos de envidraçamento desenvolvidos de acordo com as características da sua sacada, priorizando segurança, conforto e acabamento.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { icon: Maximize, title: "Ampliação de Espaço", desc: "Integre a sacada à sala de estar de forma elegante e contínua." },
-            { icon: ShieldCheck, title: "Qualidade Blindex", desc: "Vidros de alta resistência, enquadrados na norma ABNT NBR 16259." },
-            { icon: Wind, title: "Isolamento Acústico", desc: "Proteção contra chuvas, ventos e o ruído da cidade." }
-          ].map((item, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.2 }}
-              className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition duration-300"
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:py-16">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="max-w-3xl"
             >
-              <div className="w-14 h-14 bg-blue-500/20 text-blue-400 rounded-2xl flex items-center justify-center mb-6">
-                <item.icon size={28} />
+              <h1 id="hero-title" className="text-balance text-[clamp(2.5rem,5.7vw,5.25rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
+                Envidraçamento de sacadas
+              </h1>
+              <p className="mt-5 max-w-2xl text-balance text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-3xl">
+                Sua sacada protegida, valorizada e pronta para ser aproveitada o ano inteiro.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+                Projetos sob medida em vidro e alumínio, com acabamento de alto padrão e instalação especializada em Londrina e região.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={whatsappBudgetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-center text-base font-bold text-white shadow-xl shadow-green-950/30 transition hover:-translate-y-0.5 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
+                  Solicitar orçamento
+                </a>
+                <a
+                  href="#produtos"
+                  className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Conheça nossas soluções
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </a>
               </div>
-              <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
-              <p className="text-slate-400">{item.desc}</p>
+
+              <ul className="mt-6 flex flex-col gap-3 text-sm text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Diferenciais da Envidrace">
+                {heroProofs.map((proof) => (
+                  <li key={proof} className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#eab623]" aria-hidden="true" />
+                    {proof}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* VÍDEO DEMONSTRATIVO */}
-      <section id="video-demonstrativo" className="py-24 bg-slate-900 relative overflow-hidden border-y border-white/5">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none"></div>
-
-        <div className="max-w-5xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Veja o acabamento na prática</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-              Conheça os detalhes de acabamento, a integração visual e o cuidado na instalação dos nossos projetos de envidraçamento.
-            </p>
           </div>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(37,99,235,0.2)] border border-white/10 bg-black aspect-video group cursor-pointer"
-            onClick={handlePlayVideo}
-          >
-            <AnimatePresence>
-              {!isVideoPlaying && (
-                <motion.div 
-                  initial={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/60 backdrop-blur-md border border-white/10 rounded-3xl p-6 text-center"
-                >
-                  <motion.div 
-                    whileHover={{ scale: 1.1 }}
-                    className="w-24 h-24 bg-white/10 border border-white/20 text-blue-400 rounded-full flex items-center justify-center mb-8 backdrop-blur-sm shadow-xl"
-                  >
-                    <Play size={48} className="fill-blue-400 translate-x-1" />
-                  </motion.div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Clique aqui e assista!</h3>
-                  <p className="text-slate-200 max-w-md">Conheça de perto o cuidado e o acabamento dos projetos Envidrace.</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+        </section>
 
-            <video 
-              ref={videoRef}
-              controls={isVideoPlaying}
-              preload="metadata"
-              className="w-full h-full object-cover z-10"
-              poster="/20160212_084128.jpg"
-              onPlay={() => setIsVideoPlaying(true)}
-            >
-              <source src="/Untitle4d.mp4" type="video/mp4" />
-              Seu navegador não suporta a tag de vídeo.
-            </video>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* GALERIA INTERATIVA */}
-      <section id="galeria" className="py-32 bg-slate-950 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-900/20 blur-[120px] rounded-full pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Projetos em Destaque</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-              Interaja com nossa galeria e descubra os detalhes que fazem da Envidrace a melhor escolha. <span className="text-blue-400 font-semibold">Clique na imagem para ampliar.</span>
-            </p>
-          </div>
-
-          <div className="flex flex-col md:flex-row w-full h-[600px] gap-4">
-            {galleryImages.map((img, index) => (
-              <motion.div
-                key={index}
-                layout
-                onHoverStart={() => setActiveImg(index)}
-                onClick={() => setSelectedImage(img.src)}
-                className={`relative rounded-3xl overflow-hidden cursor-zoom-in transition-all duration-500 ease-in-out ${
-                  activeImg === index ? 'md:flex-[4] flex-[4]' : 'md:flex-[1] flex-[1]'
-                }`}
-              >
-                <Image src={img.src} alt={img.title} fill className="object-cover" />
-                <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 ${activeImg === index ? 'opacity-100' : 'opacity-0 md:opacity-40'}`}></div>
-                <motion.div 
-                  className="absolute bottom-0 left-0 p-8 pointer-events-none"
-                  animate={{ opacity: activeImg === index ? 1 : 0, y: activeImg === index ? 0 : 20 }}
-                  transition={{ duration: 0.3, delay: activeImg === index ? 0.2 : 0 }}
-                >
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 whitespace-nowrap">{img.title}</h3>
-                  <p className="text-slate-200 whitespace-nowrap opacity-0 md:opacity-100">{img.desc}</p>
-                </motion.div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO DE CONTATO */}
-      <section id="contato" className="py-24 bg-slate-950 relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-          
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <div>
-              <h2 className="text-4xl font-bold text-white mb-4">Solicite seu Orçamento</h2>
-              <p className="text-slate-400 text-lg">
-                Transforme sua sacada com a segurança e o design que seu imóvel merece. Fale com nossos especialistas.
+        <section id="produtos" className="scroll-mt-24 bg-[#f5f2eb] px-4 py-20 text-[#0b1e38] sm:px-6 sm:py-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#ad7d00]">Vidros e alumínios</p>
+              <h2 className="text-balance text-4xl font-black tracking-tight sm:text-5xl">Soluções para proteger e valorizar seu imóvel</h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+                A Envidrace vai além do fechamento de sacadas, oferecendo projetos completos para residências, condomínios e espaços comerciais.
               </p>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-4 text-slate-300">
-                <div className="w-12 h-12 bg-white/5 border border-white/10 text-blue-400 rounded-full flex items-center justify-center shrink-0 backdrop-blur-sm">
-                  <Phone size={24} />
+            <div className="grid gap-6 md:grid-cols-3">
+              {products.map((product, index) => (
+                <motion.article
+                  key={product.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group rounded-[2rem] border border-[#0b1e38]/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:p-8"
+                >
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b1e38] text-[#f0bd28] transition group-hover:scale-105">
+                    <product.icon className="h-7 w-7" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-2xl font-bold tracking-tight">{product.title}</h3>
+                  <p className="mt-4 leading-relaxed text-slate-600">{product.description}</p>
+                  <a href="#contato" className="mt-6 inline-flex items-center gap-2 font-bold text-[#0b5fa5] transition hover:gap-3">
+                    Solicitar orçamento <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="vantagens" className="scroll-mt-24 border-y border-white/10 bg-[#0b2342] px-4 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              className="relative min-h-[460px] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl sm:min-h-[620px]"
+            >
+              <Image
+                src="/images/sacada-05.jpg"
+                alt="Sacada envidraçada com vista para o mar"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061224]/85 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+                <div className="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-[#071426]/80 px-5 py-4 backdrop-blur-xl">
+                  <Wind className="h-8 w-8 text-[#eab623]" aria-hidden="true" />
+                  <div>
+                    <p className="font-bold text-white">Proteção sem perder a vista</p>
+                    <p className="mt-1 text-sm text-slate-300">Mais conforto para aproveitar cada metro da sacada.</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-semibold text-white">Telefone / WhatsApp</p>
-                  <a href="tel:+554330208987" className="text-lg">(43) 3020-8987</a>
+              </div>
+            </motion.div>
+
+            <div>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#f0bd28]">Vantagens do envidraçamento</p>
+              <h2 className="text-balance text-4xl font-black tracking-tight text-white sm:text-5xl">Conforto em todas as estações</h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+                Um sistema bem projetado transforma a sacada em um ambiente mais protegido, funcional e agradável para toda a família.
+              </p>
+
+              <div className="mt-9 grid gap-3 sm:grid-cols-2">
+                {benefits.map((benefit) => (
+                  <div key={benefit} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#f0bd28]" aria-hidden="true" />
+                    <span className="font-medium leading-snug text-slate-100">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sobre" className="scroll-mt-24 bg-white px-4 py-20 text-[#0b1e38] sm:px-6 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#ad7d00]">Sobre a Envidrace</p>
+              <h2 className="text-balance text-4xl font-black tracking-tight sm:text-5xl">Experiência que se reflete em cada detalhe</h2>
+              <p className="mt-6 text-lg leading-relaxed text-slate-600">
+                Há 38 anos, a Envidrace desenvolve soluções em vidros e alumínios com compromisso, pontualidade e atendimento personalizado do início ao fim do projeto.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">
+                Trabalhamos com materiais de alto padrão, equipe qualificada e instalação profissional para entregar segurança, durabilidade e um acabamento que valoriza a arquitetura do imóvel.
+              </p>
+
+              <div className="mt-9 grid gap-4 sm:grid-cols-3">
+                <div className="rounded-2xl bg-[#f5f2eb] p-5">
+                  <p className="text-4xl font-black text-[#0b5fa5]">38</p>
+                  <p className="mt-1 text-sm font-semibold text-slate-600">anos de experiência</p>
+                </div>
+                <div className="rounded-2xl bg-[#f5f2eb] p-5">
+                  <BadgeCheck className="h-9 w-9 text-[#0b5fa5]" aria-hidden="true" />
+                  <p className="mt-2 text-sm font-semibold text-slate-600">Materiais selecionados</p>
+                </div>
+                <div className="rounded-2xl bg-[#f5f2eb] p-5">
+                  <Clock3 className="h-9 w-9 text-[#0b5fa5]" aria-hidden="true" />
+                  <p className="mt-2 text-sm font-semibold text-slate-600">Compromisso e pontualidade</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 text-slate-300">
-                <div className="w-12 h-12 bg-white/5 border border-white/10 text-blue-400 rounded-full flex items-center justify-center shrink-0 backdrop-blur-sm">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <p className="font-semibold text-white">Atendimento Local</p>
-                  <p className="text-lg">Londrina, Cambé e Região</p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              className="relative min-h-[500px] overflow-hidden rounded-[2rem] shadow-2xl sm:min-h-[650px]"
+            >
+              <Image
+                src="/images/sacada-07.jpg"
+                alt="Projeto de fechamento de sacada com vista panorâmica"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="scale-[1.04] object-cover saturate-[0.85] blur-[2px]"
+              />
+              <div className="absolute inset-0 bg-[#071426]/50" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/45 via-transparent to-[#071426]/20" />
+              <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-10">
+                <div className="relative h-56 w-[84%] max-w-md overflow-hidden sm:h-64">
+                  <Image
+                    src="/images/envidrace-logo-white.png"
+                    alt="Envidrace Vidros e Alumínios"
+                    fill
+                    sizes="(max-width: 640px) 84vw, 448px"
+                    className="scale-[1.75] object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+                  />
                 </div>
               </div>
-              
-              <div className="flex items-center gap-4 text-slate-300">
-                <div className="w-12 h-12 bg-white/5 border border-white/10 text-blue-400 rounded-full flex items-center justify-center shrink-0 backdrop-blur-sm">
-                  <Mail size={24} />
+              <div className="absolute inset-0 ring-1 ring-inset ring-black/10" />
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="galeria" className="scroll-mt-24 bg-[#071426] px-4 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#f0bd28]">Projetos realizados</p>
+              <h2 className="text-balance text-4xl font-black tracking-tight text-white sm:text-5xl">Inspiração para o seu espaço</h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+                Conheça diferentes possibilidades em vidro e alumínio. Use as setas ou as miniaturas para navegar pelos projetos.
+              </p>
+            </div>
+
+            <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#091a30] shadow-2xl">
+              <div className="relative h-[340px] sm:h-[460px] lg:h-[520px]">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.button
+                    key={activeGalleryImage.src}
+                    type="button"
+                    initial={{ opacity: 0, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.28 }}
+                    onClick={() => setSelectedImageIndex(activeGalleryIndex)}
+                    aria-label={`Ampliar foto: ${activeGalleryImage.alt}`}
+                    className="absolute inset-0 block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#f0bd28]"
+                  >
+                    <Image
+                      src={activeGalleryImage.src}
+                      alt={activeGalleryImage.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 1024px"
+                      className="object-contain"
+                    />
+                  </motion.button>
+                </AnimatePresence>
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071426]/90 via-transparent to-black/20" aria-hidden="true" />
+
+                <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-full border border-white/15 bg-[#071426]/80 px-3 py-1.5 text-sm font-bold text-white backdrop-blur-md sm:right-6 sm:top-6">
+                  {activeGalleryIndex + 1} / {galleryImages.length}
                 </div>
-                <div>
-                  <p className="font-semibold text-white">E-mail</p>
-                  <a href="mailto:envidracealuminios.adm@gmail.com" className="text-lg">envidracealuminios.adm@gmail.com</a>
+
+                <button
+                  type="button"
+                  onClick={showPreviousGalleryImage}
+                  aria-label="Ver projeto anterior"
+                  className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#071426]/80 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#0b2342] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28] sm:left-6 sm:h-12 sm:w-12"
+                >
+                  <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={showNextGalleryImage}
+                  aria-label="Ver próximo projeto"
+                  className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#071426]/80 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#0b2342] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28] sm:right-6 sm:h-12 sm:w-12"
+                >
+                  <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                </button>
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8">
+                  <p className="max-w-3xl text-lg font-bold text-white sm:text-2xl">{activeGalleryImage.alt}</p>
+                  <p className="mt-1 text-sm font-medium text-slate-300">Clique na imagem para ampliar</p>
                 </div>
               </div>
             </div>
-          </motion.div>
 
-          {/* FORMULÁRIO COM FORMSPREE */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10 shadow-2xl relative"
+            <div className="mx-auto mt-5 flex max-w-5xl snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {galleryImages.map((image, index) => {
+                const isActive = index === activeGalleryIndex;
+
+                return (
+                  <button
+                    key={image.src}
+                    type="button"
+                    onClick={() => setActiveGalleryIndex(index)}
+                    aria-label={`Exibir foto ${index + 1}: ${image.alt}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative h-20 w-28 shrink-0 snap-start overflow-hidden rounded-xl bg-slate-900 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0bd28] sm:h-24 sm:w-36 ${
+                      isActive
+                        ? 'ring-2 ring-[#f0bd28] ring-offset-2 ring-offset-[#071426]'
+                        : 'opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 112px, 144px"
+                      className="object-cover"
+                    />
+                    <span className="absolute bottom-1.5 right-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#071426]/85 px-1.5 text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="contato" className="scroll-mt-24 border-t border-white/10 bg-[#0b2342] px-4 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:gap-16">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#f0bd28]">Fale com a Envidrace</p>
+              <h2 className="text-balance text-4xl font-black tracking-tight text-white sm:text-5xl">Vamos transformar seu projeto em realidade?</h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
+                Entre em contato conosco e vamos falar sobre o seu projeto!
+              </p>
+
+              <div className="mt-10 space-y-5">
+                <div className="flex items-center gap-4 text-slate-200">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f0bd28]">
+                    <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-400">Telefone / WhatsApp</p>
+                    <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="text-lg font-bold hover:text-white">(43) 3020-8987</a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 text-slate-200">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f0bd28]">
+                    <MapPin className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-400">Atendimento</p>
+                    <p className="text-lg font-bold">Londrina e região</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 text-slate-200">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f0bd28]">
+                    <Mail className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-slate-400">E-mail</p>
+                    <a href="mailto:envidracealuminios.adm@gmail.com" className="break-all text-base font-bold hover:text-white sm:text-lg">envidracealuminios.adm@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
+            >
+              <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
+                <div>
+                  <label htmlFor="nome" className="mb-2 block text-sm font-semibold text-slate-200">Nome completo</label>
+                  <input
+                    id="nome"
+                    type="text"
+                    name="nome"
+                    autoComplete="name"
+                    required
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
+                    placeholder="Como podemos chamar você?"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="interesse" className="mb-2 block text-sm font-semibold text-slate-200">Produto de interesse</label>
+                  <select
+                    id="interesse"
+                    name="interesse"
+                    required
+                    defaultValue=""
+                    className="w-full rounded-xl border border-white/10 bg-[#102b4f] px-4 py-3.5 text-white outline-none transition focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
+                  >
+                    <option value="" disabled>Selecione uma opção</option>
+                    <option value="Envidraçamento de sacadas">Envidraçamento de sacadas</option>
+                    <option value="Esquadrias de alumínio">Esquadrias de alumínio</option>
+                    <option value="Guarda-corpo de vidro">Guarda-corpo de vidro</option>
+                    <option value="Outro projeto em vidro ou alumínio">Outro projeto</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="tipoObra" className="mb-2 block text-sm font-semibold text-slate-200">Tipo de obra</label>
+                  <select
+                    id="tipoObra"
+                    name="tipoObra"
+                    required
+                    defaultValue=""
+                    className="w-full rounded-xl border border-white/10 bg-[#102b4f] px-4 py-3.5 text-white outline-none transition focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
+                  >
+                    <option value="" disabled>Selecione uma opção</option>
+                    <option value="Residencial">Residencial</option>
+                    <option value="Condomínio">Condomínio</option>
+                    <option value="Comercial">Comercial</option>
+                  </select>
+                </div>
+
+                <button type="submit" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-4 text-lg font-bold text-white shadow-xl shadow-green-950/25 transition hover:-translate-y-0.5 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
+                  Enviar mensagem no WhatsApp
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-[#061224] px-4 py-12 text-slate-400 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-7 text-center md:flex-row md:text-left">
+          <a href="#inicio" aria-label="Envidrace - voltar ao início" className="relative h-24 w-40 overflow-hidden">
+            <Image
+              src="/images/envidrace-logo-white.png"
+              alt="Envidrace Vidros e Alumínios"
+              fill
+              sizes="160px"
+              className="scale-[2.05] object-contain"
+            />
+          </a>
+
+          <div>
+            <p className="text-sm">© {new Date().getFullYear()} Envidrace. Todos os direitos reservados.</p>
+            <p className="mt-1 text-xs text-slate-500">Desenvolvido por Sonus Prime Agência</p>
+          </div>
+
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white transition hover:border-white/25 hover:bg-white/10"
           >
-            <form action="https://formspree.io/f/SEU_CODIGO_AQUI" method="POST" className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Nome Completo</label>
-                <input 
-                  type="text" 
-                  name="nome"
-                  required
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-500 focus:bg-white/10 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" 
-                  placeholder="Como podemos te chamar?" 
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Telefone / WhatsApp</label>
-                <input 
-                  type="tel" 
-                  name="telefone"
-                  required
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-500 focus:bg-white/10 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" 
-                  placeholder="Digite seu telefone"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Mensagem (Opcional)</label>
-                <textarea 
-                  rows={4} 
-                  name="mensagem"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-500 focus:bg-white/10 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition resize-none" 
-                  placeholder="Conte-nos um pouco sobre o seu projeto..."
-                ></textarea>
-              </div>
-              <button type="submit" className="w-full bg-blue-600 text-white font-bold text-lg py-4 rounded-xl hover:bg-blue-500 transition shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
-                Enviar Mensagem
-              </button>
-            </form>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* RODAPÉ */}
-      <footer className="bg-slate-950 text-slate-500 py-12 text-center border-t border-white/10 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-4">
-          <Image 
-            src="/envidrace-logo.png" 
-            alt="Envidrace Logo" 
-            width={120} 
-            height={40} 
-            className="object-contain opacity-40 hover:opacity-100 transition duration-300 mix-blend-screen grayscale invert" 
-          />
-          <p>© {new Date().getFullYear()} Envidrace. Todos os direitos reservados. Desenvolvido por Sonus Prime Agencia</p>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
+              <FaInstagram className="h-5 w-5" aria-hidden="true" />
+            </span>
+            @envidracealuminios
+          </a>
         </div>
       </footer>
 
-      {/* BOTÃO FLUTUANTE DO WHATSAPP */}
-      <motion.a 
-        href="https://wa.me/554330208987"
+      <motion.a
+        href={whatsappBudgetUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Falar com a Envidrace pelo WhatsApp"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-[#25D366] text-white p-3 sm:p-4 rounded-full shadow-2xl hover:scale-110 hover:bg-[#20bd5a] transition duration-300 flex items-center justify-center group"
+        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.8 }}
+        className="group fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl shadow-green-950/30 transition hover:scale-110 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
       >
-        <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8" />
-        <span className="absolute right-16 bg-white text-slate-800 px-4 py-2 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-          Fale conosco!
+        <FaWhatsapp className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true" />
+        <span className="pointer-events-none absolute right-[calc(100%+0.75rem)] hidden whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#071426] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 sm:block">
+          Fale conosco
         </span>
       </motion.a>
 
-      {/* MODAL LIGHTBOX PARA A GALERIA */}
       <AnimatePresence>
         {selectedImage && (
-          <motion.div 
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Foto ampliada do projeto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 cursor-pointer"
-            onClick={() => setSelectedImage(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+            onClick={() => setSelectedImageIndex(null)}
           >
-            <button 
-              className="absolute top-6 right-6 text-white/50 hover:text-white transition bg-white/10 rounded-full p-2 backdrop-blur-md"
-              onClick={() => setSelectedImage(null)}
+            <div className="absolute left-4 top-4 z-20 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-bold text-white backdrop-blur-md sm:left-6 sm:top-6">
+              {(selectedImageIndex ?? 0) + 1} / {galleryImages.length}
+            </div>
+
+            <button
+              type="button"
+              aria-label="Fechar foto ampliada"
+              className="absolute right-4 top-4 z-20 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:right-6 sm:top-6"
+              onClick={() => setSelectedImageIndex(null)}
             >
-              <X size={32} />
+              <X className="h-7 w-7" aria-hidden="true" />
             </button>
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
+
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl aspect-video rounded-2xl overflow-hidden shadow-2xl cursor-default border border-white/10"
-              onClick={(e) => e.stopPropagation()}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+              className="relative h-[82vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
             >
-              <Image src={selectedImage} alt="Projeto Ampliado" fill className="object-contain bg-black" />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={selectedImage.src}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={selectedImage.src}
+                    alt={selectedImage.alt}
+                    fill
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              <button
+                type="button"
+                onClick={showPreviousExpandedImage}
+                aria-label="Ver foto anterior ampliada"
+                className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:left-5 sm:h-12 sm:w-12"
+              >
+                <ChevronLeft className="h-7 w-7" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={showNextExpandedImage}
+                aria-label="Ver próxima foto ampliada"
+                className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:right-5 sm:h-12 sm:w-12"
+              >
+                <ChevronRight className="h-7 w-7" aria-hidden="true" />
+              </button>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }
