@@ -219,14 +219,14 @@ export default function EnvidraceLanding() {
     const name = String(data.get('nome') ?? '').trim();
     const phone = String(data.get('telefone') ?? '').trim();
     const interest = String(data.get('interesse') ?? '').trim();
-    const details = String(data.get('mensagem') ?? '').trim();
+    const projectType = String(data.get('tipoObra') ?? '').trim();
 
     const message = [
       'Olá! Gostaria de solicitar um orçamento.',
       `Meu nome é ${name}.`,
       `Meu telefone é ${phone}.`,
       `Tenho interesse em: ${interest}.`,
-      details ? `Detalhes do projeto: ${details}` : '',
+      `Tipo de obra: ${projectType}.`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -694,14 +694,19 @@ export default function EnvidraceLanding() {
                 </div>
 
                 <div>
-                  <label htmlFor="mensagem" className="mb-2 block text-sm font-semibold text-slate-200">Conte um pouco sobre o projeto <span className="font-normal text-slate-400">(opcional)</span></label>
-                  <textarea
-                    id="mensagem"
-                    rows={4}
-                    name="mensagem"
-                    className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
-                    placeholder="Medidas aproximadas, tipo de imóvel, cidade..."
-                  />
+                  <label htmlFor="tipoObra" className="mb-2 block text-sm font-semibold text-slate-200">Tipo de obra</label>
+                  <select
+                    id="tipoObra"
+                    name="tipoObra"
+                    required
+                    defaultValue=""
+                    className="w-full rounded-xl border border-white/10 bg-[#102b4f] px-4 py-3.5 text-white outline-none transition focus:border-[#f0bd28] focus:ring-2 focus:ring-[#f0bd28]/30"
+                  >
+                    <option value="" disabled>Selecione uma opção</option>
+                    <option value="Residencial">Residencial</option>
+                    <option value="Condomínio">Condomínio</option>
+                    <option value="Comercial">Comercial</option>
+                  </select>
                 </div>
 
                 <button type="submit" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-4 text-lg font-bold text-white shadow-xl shadow-green-950/25 transition hover:-translate-y-0.5 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
